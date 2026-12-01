@@ -1,7 +1,7 @@
 #include "ntfs_volume.h"
 #include <algorithm>
 #include <cstdlib>
-#include <thread>
+#include "join_threads.h"
 #include <atomic>
 using namespace qfm;
 using V=std::vector<uint8_t>;
@@ -31,7 +31,7 @@ void bootstrapTest(){auto b=image();auto base=file({extent(128,1,0,4,4,8192),ext
  b[22*512+56+66]=20;check(!v.open(reader));b=good;
  b[20*512+56+66]=70;check(!v.open(reader));b=good;
  check(v.open(reader));}
-int regressionMain(){multiTreeTest();bootstrapTest();fragmentedListTest();mainStreamTest();treeTest();auto b=image();Volume v;auto reader=[&](uint64_t p,std::span<uint8_t> d){if(p>b.size()||d.size()>b.size()-p)return false;std::copy_n(b.begin()+p,d.size(),d.begin());return true;};check(v.open(reader));auto test=[&]{for(auto name:{u"",u"ads"}){V x;check(v.extract(1,name,[&](Bytes s){x.insert(x.end(),s.begin(),s.end());return true;}));check(x==(name[0]?V{4,5,6}:V{1,2,3}));}};test();V actual;check(v.extract(1,u"x",[&](Bytes x){actual.insert(actual.end(),x.begin(),x.end());return true;}));V expected(1536);std::fill_n(expected.begin(),512,0x42);std::fill(expected.begin()+1024,expected.begin()+1400,0x73);check(actual==expected);{std::vector<std::jthread> threads;for(int i=0;i<8;++i)threads.emplace_back([&]{for(int j=0;j<100;++j)test();});}b[3072+510]=0;Record r;check(!v.get(1,r));return 0;}
+int regressionMain(){multiTreeTest();bootstrapTest();fragmentedListTest();mainStreamTest();treeTest();auto b=image();Volume v;auto reader=[&](uint64_t p,std::span<uint8_t> d){if(p>b.size()||d.size()>b.size()-p)return false;std::copy_n(b.begin()+p,d.size(),d.begin());return true;};check(v.open(reader));auto test=[&]{for(auto name:{u"",u"ads"}){V x;check(v.extract(1,name,[&](Bytes s){x.insert(x.end(),s.begin(),s.end());return true;}));check(x==(name[0]?V{4,5,6}:V{1,2,3}));}};test();V actual;check(v.extract(1,u"x",[&](Bytes x){actual.insert(actual.end(),x.begin(),x.end());return true;}));V expected(1536);std::fill_n(expected.begin(),512,0x42);std::fill(expected.begin()+1024,expected.begin()+1400,0x73);check(actual==expected);{JoinThreads group;auto& threads=group.threads;for(int i=0;i<8;++i)threads.emplace_back([&]{for(int j=0;j<100;++j)test();});}b[3072+510]=0;Record r;check(!v.get(1,r));return 0;}
 
 #ifndef QFM_FIXTURE_ONLY
 int main(){return regressionMain();}
