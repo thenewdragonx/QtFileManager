@@ -1,0 +1,168 @@
+g++ (Debian 14.2.0-19) 14.2.0
+==== none
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm341-none
+[ 10%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 20%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 30%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 40%] Linking CXX static library libntfs_core.a
+[ 40%] Built target ntfs_core
+[ 50%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 60%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 70%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 80%] Linking CXX executable core_test
+[ 80%] Built target core_test
+[ 90%] Linking CXX executable record_test
+[100%] Linking CXX executable index_test
+[100%] Built target record_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm341-none
+Test project /tmp/qfm341-none
+    Start 1: index_test
+1/3 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/3 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/3 Test #3: record_test ......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.01 sec
+==== address
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm341-address
+[ 20%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 20%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 30%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 40%] Linking CXX static library libntfs_core.a
+[ 40%] Built target ntfs_core
+[ 60%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 60%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 70%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 80%] Linking CXX executable core_test
+[ 80%] Built target core_test
+[ 90%] Linking CXX executable index_test
+[ 90%] Built target index_test
+[100%] Linking CXX executable record_test
+[100%] Built target record_test
+Internal ctest changing into directory: /tmp/qfm341-address
+Test project /tmp/qfm341-address
+    Start 1: index_test
+1/3 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/3 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/3 Test #3: record_test ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.02 sec
+==== undefined
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm341-undefined
+[ 10%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 20%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 30%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 40%] Linking CXX static library libntfs_core.a
+[ 40%] Built target ntfs_core
+[ 50%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 60%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 70%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 80%] Linking CXX executable core_test
+[ 90%] Linking CXX executable index_test
+[ 90%] Built target core_test
+[ 90%] Built target index_test
+[100%] Linking CXX executable record_test
+[100%] Built target record_test
+Internal ctest changing into directory: /tmp/qfm341-undefined
+Test project /tmp/qfm341-undefined
+    Start 1: index_test
+1/3 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/3 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/3 Test #3: record_test ......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.01 sec
+==== thread
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm341-thread
+[ 10%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 20%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 30%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 40%] Linking CXX static library libntfs_core.a
+[ 40%] Built target ntfs_core
+[ 50%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 60%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 70%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 80%] Linking CXX executable core_test
+[ 90%] Linking CXX executable index_test
+[ 90%] Built target core_test
+[ 90%] Built target index_test
+[100%] Linking CXX executable record_test
+[100%] Built target record_test
+Internal ctest changing into directory: /tmp/qfm341-thread
+Test project /tmp/qfm341-thread
+    Start 1: index_test
+1/3 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/3 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/3 Test #3: record_test ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.03 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at CMakeLists.txt:23 (find_package):
+  By not providing "FindQt6.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt6", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt6" (requested
+  version 6.11) with any of the following names:
+
+    Qt6Config.cmake
+    qt6-config.cmake
+
+  Add the installation prefix of "Qt6" to CMAKE_PREFIX_PATH or set "Qt6_DIR"
+  to a directory containing one of the above files.  If "Qt6" provides a
+  separate development package or SDK, be sure it has been installed.
+
+
+-- Configuring incomplete, errors occurred!

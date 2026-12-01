@@ -1,0 +1,121 @@
+=== normal ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-build-normal
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 42%] Linking CXX static library libntfs_core.a
+[ 42%] Built target ntfs_core
+[ 57%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 71%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 85%] Linking CXX executable index_test
+[ 85%] Built target index_test
+[100%] Linking CXX executable core_test
+[100%] Built target core_test
+Internal ctest changing into directory: /tmp/qfm-build-normal
+Test project /tmp/qfm-build-normal
+    Start 1: index_test
+1/2 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/2 Test #2: core_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.01 sec
+=== address ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-build-address
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 42%] Linking CXX static library libntfs_core.a
+[ 42%] Built target ntfs_core
+[ 57%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 71%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 85%] Linking CXX executable core_test
+[100%] Linking CXX executable index_test
+[100%] Built target core_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-build-address
+Test project /tmp/qfm-build-address
+    Start 1: index_test
+1/2 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/2 Test #2: core_test ........................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.02 sec
+=== undefined ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-build-undefined
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 42%] Linking CXX static library libntfs_core.a
+[ 42%] Built target ntfs_core
+[ 57%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 71%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 85%] Linking CXX executable core_test
+[ 85%] Built target core_test
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-build-undefined
+Test project /tmp/qfm-build-undefined
+    Start 1: index_test
+1/2 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/2 Test #2: core_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.01 sec
+=== thread ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-build-thread
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 42%] Linking CXX static library libntfs_core.a
+[ 42%] Built target ntfs_core
+[ 57%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 71%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 85%] Linking CXX executable core_test
+[ 85%] Built target core_test
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-build-thread
+Test project /tmp/qfm-build-thread
+    Start 1: index_test
+1/2 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/2 Test #2: core_test ........................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.02 sec
+CMake Error: The source "/tmp/qfm34/QtFileManager-0.3.4/CMakeLists.txt" does not match the source "/mnt/data/QtFileManager-0.3.3/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.

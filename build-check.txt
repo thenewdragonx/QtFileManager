@@ -1,0 +1,119 @@
+=== normal ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/qfm-normal
+[ 25%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 50%] Linking CXX static library libntfs_core.a
+[ 50%] Built target ntfs_core
+[ 75%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-normal
+Test project /tmp/qfm-normal
+    Start 1: index_test
+1/1 Test #1: index_test .......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+=== address ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-address
+[ 25%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 50%] Linking CXX static library libntfs_core.a
+[ 50%] Built target ntfs_core
+[ 75%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-address
+Test project /tmp/qfm-address
+    Start 1: index_test
+1/1 Test #1: index_test .......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+=== undefined ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-undefined
+[ 25%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 50%] Linking CXX static library libntfs_core.a
+[ 50%] Built target ntfs_core
+[ 75%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-undefined
+Test project /tmp/qfm-undefined
+    Start 1: index_test
+1/1 Test #1: index_test .......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+=== thread ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm-thread
+[ 25%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 50%] Linking CXX static library libntfs_core.a
+[ 50%] Built target ntfs_core
+[ 75%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[100%] Linking CXX executable index_test
+[100%] Built target index_test
+Internal ctest changing into directory: /tmp/qfm-thread
+Test project /tmp/qfm-thread
+    Start 1: index_test
+1/1 Test #1: index_test .......................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.03 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at CMakeLists.txt:17 (find_package):
+  By not providing "FindQt6.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt6", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt6" (requested
+  version 6.11) with any of the following names:
+
+    Qt6Config.cmake
+    qt6-config.cmake
+
+  Add the installation prefix of "Qt6" to CMAKE_PREFIX_PATH or set "Qt6_DIR"
+  to a directory containing one of the above files.  If "Qt6" provides a
+  separate development package or SDK, be sure it has been installed.
+
+
+-- Configuring incomplete, errors occurred!
