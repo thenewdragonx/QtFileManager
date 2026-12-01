@@ -37,7 +37,8 @@ bool NtfsRecord::residentData(QByteArray &data,QString &error) const{
  auto fail=[&]{error=QStringLiteral("Нет поддерживаемого resident DATA");return false;};
  if(bytes.size()<48||bytes.left(4)!="FILE")return fail();
  auto u16=[&](int p){return qFromLittleEndian<quint16>(bytes.constData()+p);};auto u32=[&](int p){return qFromLittleEndian<quint32>(bytes.constData()+p);};
- if(!(u16(22)&1)||(u16(22)&2))return fail();quint32 p=u16(20),end=u32(24);if(p<24||end>quint32(bytes.size()))return fail();
+ if(!(u16(22)&1)||(u16(22)&2))return fail();
+ quint32 p=u16(20),end=u32(24);if(p<24||end>quint32(bytes.size()))return fail();
  while(p<=end&&end-p>=8){auto type=u32(p),len=u32(p+4);if(type==0xffffffff)break;if(len<24||len>end-p)return fail();if(type==0x80&&bytes[p+8]==0&&bytes[p+9]==0){auto n=u32(p+16);auto off=u16(p+20);if(off<24||off>len||n>len-off)return fail();data=bytes.mid(p+off,n);error.clear();return true;}p+=len;}return fail();
 }
 
@@ -57,11 +58,13 @@ bool ntfsRuns(const QByteArray &a, quint64 limit, QList<NtfsRun> &out){
  }return false;
 }
 bool ntfsReadRuns(QIODevice &d,const QList<NtfsRun>& runs,quint32 c,quint64 offset,qsizetype length,QByteArray &out){
- if(!c||length<0||length>16*1024*1024)return false; QByteArray result;
+ if(!c||length<0||length>16*1024*1024)return false;
+ QByteArray result;
  for(const auto &r:runs){if(r.clusters>std::numeric_limits<quint64>::max()/c||r.lcn< -1)return false;quint64 span=r.clusters*c;
   if(offset>=span){offset-=span;continue;} auto n=qMin<quint64>(span-offset,quint64(length-result.size()));
   if(r.lcn==-1)result.append(QByteArray(qsizetype(n),0));else{
-   if(quint64(r.lcn)>quint64(std::numeric_limits<qint64>::max())/c)return false;quint64 base=quint64(r.lcn)*c;
+   if(quint64(r.lcn)>quint64(std::numeric_limits<qint64>::max())/c)return false;
+ quint64 base=quint64(r.lcn)*c;
    if(offset>quint64(std::numeric_limits<qint64>::max())-base||!d.seek(qint64(base+offset)))return false;
    auto bytes=d.read(qint64(n));if(quint64(bytes.size())!=n)return false;result.append(bytes);
   }offset=0;if(result.size()==length){out=result;return true;}
@@ -102,7 +105,8 @@ bool resolveData(QIODevice &d,const NtfsBoot &b,const Stream &mft,quint64 index,
  if(!hasList)return stream(base,b,out);
  QList<QByteArray> data;quint64 expected=0;bool first=true;
  for(qsizetype p=0;p<list.size();){
-  if(list.size()-p<26)return false;auto len=u16(list,p+4);auto names=quint8(list[p+6]);auto no=quint8(list[p+7]);
+  if(list.size()-p<26)return false;
+ auto len=u16(list,p+4);auto names=quint8(list[p+6]);auto no=quint8(list[p+7]);
   if(len<26||len%8||len>list.size()-p||(names&&(no<26||no+2*names>len)))return false;
   auto type=u32(list,p);auto vcn=u64(list,p+8);auto ref=u64(list,p+16);auto id=u16(list,p+24);p+=len;
   if(type!=0x80||names)continue;

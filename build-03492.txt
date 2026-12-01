@@ -1,0 +1,216 @@
+===== normal =====
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm92-build-normal
+[  4%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 14%] Linking CXX executable version_header_test
+[ 14%] Built target version_header_test
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 23%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 33%] Linking CXX static library libntfs_core.a
+[ 33%] Built target ntfs_core
+[ 38%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 42%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 47%] Linking CXX executable core_test
+[ 47%] Built target core_test
+[ 52%] Linking CXX executable index_test
+[ 57%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 57%] Built target index_test
+[ 61%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 66%] Linking CXX executable record_test
+[ 66%] Built target record_test
+[ 71%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 76%] Linking CXX executable volume_test
+[ 76%] Built target volume_test
+[ 80%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 85%] Linking CXX executable image_test
+[ 85%] Built target image_test
+[ 90%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 95%] Linking CXX executable real_image_test
+[ 95%] Built target real_image_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/qfm92-build-normal
+Test project /tmp/qfm92-build-normal
+    Start 1: index_test
+1/7 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/7 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/7 Test #3: record_test ......................   Passed    0.00 sec
+    Start 4: volume_test
+4/7 Test #4: volume_test ......................   Passed    0.00 sec
+    Start 5: image_test
+5/7 Test #5: image_test .......................   Passed    0.01 sec
+    Start 6: fuzz_test
+6/7 Test #6: fuzz_test ........................   Passed    0.02 sec
+    Start 7: version_header_test
+7/7 Test #7: version_header_test ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.04 sec
+===== address =====
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm92-build-address
+[  4%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[  9%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[ 14%] Linking CXX executable version_header_test
+[ 14%] Built target version_header_test
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 23%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 33%] Linking CXX static library libntfs_core.a
+[ 33%] Built target ntfs_core
+[ 38%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 42%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 47%] Linking CXX executable core_test
+[ 47%] Built target core_test
+[ 52%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 57%] Linking CXX executable index_test
+[ 57%] Built target index_test
+[ 61%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 66%] Linking CXX executable record_test
+[ 66%] Built target record_test
+[ 71%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 76%] Linking CXX executable volume_test
+[ 76%] Built target volume_test
+[ 80%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 85%] Linking CXX executable image_test
+[ 85%] Built target image_test
+[ 90%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 95%] Linking CXX executable real_image_test
+[ 95%] Built target real_image_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/qfm92-build-address
+Test project /tmp/qfm92-build-address
+    Start 1: index_test
+1/7 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/7 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/7 Test #3: record_test ......................   Passed    0.01 sec
+    Start 4: volume_test
+4/7 Test #4: volume_test ......................   Passed    0.02 sec
+    Start 5: image_test
+5/7 Test #5: image_test .......................   Passed    0.03 sec
+    Start 6: fuzz_test
+6/7 Test #6: fuzz_test ........................   Passed    0.36 sec
+    Start 7: version_header_test
+7/7 Test #7: version_header_test ..............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.43 sec
+===== undefined =====
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm92-build-undefined
+[  4%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 14%] Linking CXX executable version_header_test
+[ 14%] Built target version_header_test
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 23%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 33%] Linking CXX static library libntfs_core.a
+[ 33%] Built target ntfs_core
+[ 38%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 42%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 47%] Linking CXX executable core_test
+[ 47%] Built target core_test
+[ 52%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 57%] Linking CXX executable index_test
+[ 57%] Built target index_test
+[ 61%] Linking CXX executable record_test
+[ 66%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 66%] Built target record_test
+[ 71%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 76%] Linking CXX executable volume_test
+[ 76%] Built target volume_test
+[ 80%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 85%] Linking CXX executable image_test
+[ 85%] Built target image_test
+[ 90%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 95%] Linking CXX executable fuzz_test
+[ 95%] Built target fuzz_test
+[100%] Linking CXX executable real_image_test
+[100%] Built target real_image_test
+Internal ctest changing into directory: /tmp/qfm92-build-undefined
+Test project /tmp/qfm92-build-undefined
+    Start 1: index_test
+1/7 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/7 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/7 Test #3: record_test ......................   Passed    0.00 sec
+    Start 4: volume_test
+4/7 Test #4: volume_test ......................   Passed    0.01 sec
+    Start 5: image_test
+5/7 Test #5: image_test .......................   Passed    0.03 sec
+    Start 6: fuzz_test
+6/7 Test #6: fuzz_test ........................   Passed    0.03 sec
+    Start 7: version_header_test
+7/7 Test #7: version_header_test ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.09 sec
+===== thread =====
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qfm92-build-thread
+[  4%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 14%] Linking CXX executable version_header_test
+[ 14%] Built target version_header_test
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 23%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 28%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 33%] Linking CXX static library libntfs_core.a
+[ 33%] Built target ntfs_core
+[ 38%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 42%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 47%] Linking CXX executable index_test
+[ 52%] Linking CXX executable core_test
+[ 52%] Built target index_test
+[ 57%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 57%] Built target core_test
+[ 61%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 66%] Linking CXX executable record_test
+[ 66%] Built target record_test
+[ 71%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 76%] Linking CXX executable volume_test
+[ 76%] Built target volume_test
+[ 80%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 85%] Linking CXX executable image_test
+[ 85%] Built target image_test
+[ 90%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 95%] Linking CXX executable real_image_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target real_image_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/qfm92-build-thread
+Test project /tmp/qfm92-build-thread
+    Start 1: index_test
+1/7 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/7 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/7 Test #3: record_test ......................   Passed    0.04 sec
+    Start 4: volume_test
+4/7 Test #4: volume_test ......................   Passed    0.05 sec
+    Start 5: image_test
+5/7 Test #5: image_test .......................   Passed    0.09 sec
+    Start 6: fuzz_test
+6/7 Test #6: fuzz_test ........................   Passed    0.31 sec
+    Start 7: version_header_test
+7/7 Test #7: version_header_test ..............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.53 sec

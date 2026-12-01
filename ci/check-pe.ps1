@@ -10,5 +10,5 @@ if (($f -band 0x160) -ne 0x160) { throw 'ASLR/DEP missing' }
 if ($CFG -and (($f -band 0x4000) -eq 0)) { throw 'CFG missing' }
 if ([BitConverter]::ToUInt32($b,$o+128) -eq 0) { throw 'Resources missing' }
 $v=(Get-Item $Exe).VersionInfo.ProductVersion
-if ($v -ne (Get-Content VERSION -Raw).Trim()) { throw "Version mismatch: $v" }
+if ($v -ne (Get-Content QFM_VERSION.txt -Raw).Trim()) { throw "Version mismatch: $v" }
 Write-Host "PE checks passed: $v"

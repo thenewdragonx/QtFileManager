@@ -11,10 +11,13 @@ bool indexLinks(B b,std::vector<IndexLink>& out){
  if(len<16||len%8||len>end-p||flags>3)return false;
  unsigned tail=(flags&1)?8:0;if(len<16+tail||key>len-16-tail)return false;
  std::optional<uint64_t> child; if(flags&1)child=le(b,p+len-8,8);
- if(flags&2){if(key||p+len!=end)return false;result.push_back({{},child});out=std::move(result);return true;}
- if(key<66)return false;auto k=b.subspan(p+16,key);unsigned n=k[64];if(66+2*n>key)return false;
+ if(flags&2){if(key||p+len!=end)return false;
+ result.push_back({{},child});out=std::move(result);return true;}
+ if(key<66) { return false; }
+ auto k=b.subspan(p+16,key);unsigned n=k[64];if(66+2*n>key)return false;
  IndexEntry e{le(b,p,8),{},bool(le(k,56,4)&0x10000000)};
- for(unsigned i=0;i<n;++i)e.name.push_back(char16_t(le(k,66+2*i,2)));result.push_back({std::move(e),child});p+=len;
+ for(unsigned i=0;i<n;++i)e.name.push_back(char16_t(le(k,66+2*i,2)));
+ result.push_back({std::move(e),child});p+=len;
  }return false;
 }
 bool blockLinks(B b,unsigned sector,std::vector<IndexLink>& out){

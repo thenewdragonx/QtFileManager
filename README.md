@@ -94,3 +94,11 @@ Incremental nonresident ATTRIBUTE_LIST prefix resolution (16 MiB, 1024 passes), 
 - Release-тесты компилируются с -UNDEBUG или /UNDEBUG.
 - Оригинальные изображения Oxygen не поставлены: в среде отсутствуют. Сохранены системная тема Oxygen и резервные значки Qt. Новый значок приложения собственный, не Oxygen.
 - Локально проверено только независимое ядро GCC и три санитайзера; Qt SDK, qmake, Windows, macOS, mkntfs отсутствуют. CI не запускался. Настройки зеркал и инструментов MinGW требуют подтверждения в CI. Подпись Authenticode не добавлена.
+
+## 0.3.4.9.2
+- QFM_VERSION.txt вместо VERSION: устранено перекрытие стандартного заголовка <version> на Windows.
+- Windows RC генерируется из шаблона с литеральными строками версии, без макроса версии в VALUE.
+- Windows CI вызывает aqtinstall через проверенный Python 3.12; резерв Qt 6.11.0, два зеркала.
+- Исправлены восемь мест с предупреждениями о misleading indentation из 1.log.
+- Новый тест version_header_test проверяет STL и assert в Release.
+- Локально GCC, ASan, UBSan, TSan: по 7/7. Qt SDK, qmake, windres, mkntfs и оригинальная тема Oxygen отсутствуют; Windows RC/qmake и CI требуют проверки на целевой платформе. Системная тема и резервные значки сохранены.

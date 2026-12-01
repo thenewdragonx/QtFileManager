@@ -13,17 +13,21 @@ SOURCES += src/ntfs_volume.cpp
 HEADERS += src/ntfs_volume.h
 
 HEADERS += src/ntfs_qt.h
-QFM_FULL_VERSION = $$cat($$PWD/VERSION, lines)
+QFM_FULL_VERSION = $$cat($$PWD/QFM_VERSION.txt, lines)
 VERSION = $$section(QFM_FULL_VERSION, ., 0, 2)
 QFM_RC_PARTS = $$split(QFM_FULL_VERSION, .)
 QFM_RC_PARTS = $$member(QFM_RC_PARTS, 0, 3)
 QFM_RC_VERSION = $$join(QFM_RC_PARTS, ",")
-DEFINES += QFM_RC_VERSION=$$QFM_RC_VERSION
 DEFINES += QFM_VERSION=\\\"$$QFM_FULL_VERSION\\\"
 RESOURCES += resources/app.qrc
 win32 {
- RC_FILE = resources/windows.rc
- INCLUDEPATH += resources
+ QFM_RC_LINES = $$cat($$PWD/resources/windows.rc.in, lines)
+ QFM_RC_LINES ~= s/@QFM_RC_VERSION@/$$QFM_RC_VERSION/g
+ QFM_RC_LINES ~= s/@QFM_FULL_VERSION@/$$QFM_FULL_VERSION/g
+ RC_FILE = $$OUT_PWD/windows.rc
+ !write_file($$RC_FILE, QFM_RC_LINES): error(Cannot generate Windows resources)
+ INCLUDEPATH += $$PWD/resources
+ QMAKE_RC_INCLUDEPATH += $$PWD/resources
  win32-msvc* {
   QMAKE_CXXFLAGS += /GS /guard:cf
   QMAKE_LFLAGS += /guard:cf /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA /MANIFESTINPUT:$$PWD/resources/app.manifest
