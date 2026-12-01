@@ -102,3 +102,6 @@ Incremental nonresident ATTRIBUTE_LIST prefix resolution (16 MiB, 1024 passes), 
 - Исправлены восемь мест с предупреждениями о misleading indentation из 1.log.
 - Новый тест version_header_test проверяет STL и assert в Release.
 - Локально GCC, ASan, UBSan, TSan: по 7/7. Qt SDK, qmake, windres, mkntfs и оригинальная тема Oxygen отсутствуют; Windows RC/qmake и CI требуют проверки на целевой платформе. Системная тема и резервные значки сохранены.
+
+## 0.3.4.9.3
+Удалите старый VERSION из Git (git rm VERSION), если он остался. Конфигурация теперь останавливается при конфликте. ICO и manifest копируются в qfm-resources каталога сборки; RC использует короткие относительные пути, чтобы не зависеть от кодировки абсолютного пути. После изменения ресурсов повторите qmake. Для Windows CI резервный ZIP SDK задаётся переменными репозитория QFM_MINGW_SDK_URL / QFM_MINGW_SDK_SHA256 либо QFM_MSVC_SDK_URL / QFM_MSVC_SDK_SHA256. Архив должен содержать установленный совместимый Qt 6.11 и для MinGW также Tools с компилятором. SHA256 должен быть получен из доверенного источника; проверка обязательна. Для собственного runner допускается QFM_PREINSTALLED_QT и заранее настроенный компилятор. Без предоставленного SDK резервный ZIP не доступен. Windows/qmake/RC и macOS в локальной Linux-среде не проверены.
