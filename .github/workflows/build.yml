@@ -1,0 +1,31 @@
+name: Build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.11.2'
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+  real-ntfs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ntfs-3g
+      - run: cmake -S . -B build-core -DQFM_BUILD_GUI=OFF && cmake --build build-core --parallel
+      - run: truncate -s 64M test.ntfs && mkntfs -F -Q test.ntfs
+      - run: ./build-core/real_image_test test.ntfs
+      - run: truncate -s 128M test-4k.ntfs && mkntfs -F -Q -c 4096 test-4k.ntfs
+      - run: ./build-core/real_image_test test-4k.ntfs
+      - run: ctest --test-dir build-core --output-on-failure
+      - run: truncate -s 64M test-512.ntfs && mkntfs -F -Q -c 512 test-512.ntfs
+      - run: ./build-core/real_image_test test-512.ntfs
+      - run: cp test.ntfs damaged.ntfs && printf '\000' | dd of=damaged.ntfs bs=1 seek=510 conv=notrunc && if ./build-core/real_image_test damaged.ntfs; then exit 1; fi
