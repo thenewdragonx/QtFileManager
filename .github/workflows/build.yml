@@ -5,16 +5,66 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-15]
+        include:
+          - {os: ubuntu-24.04, arch: linux_gcc_64, generator: Unix Makefiles}
+          - {os: macos-15, arch: clang_64, generator: Unix Makefiles}
+          - {os: windows-2022, arch: win64_msvc2022_64, generator: Visual Studio 17 2022}
+          - {os: windows-2022, arch: win64_mingw, generator: MinGW Makefiles}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: jurplel/install-qt-action@v4
+        id: qt1
+        continue-on-error: true
         with:
           version: '6.11.2'
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          arch: ${{ matrix.arch }}
+          tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
+      - uses: jurplel/install-qt-action@v4
+        id: qt2
+        if: steps.qt1.outcome == 'failure'
+        continue-on-error: true
+        with:
+          version: '6.11.2'
+          arch: ${{ matrix.arch }}
+          tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
+          aqtversion: '==3.3.0'
+          extra: '--base https://download.qt.io'
+      - uses: jurplel/install-qt-action@v4
+        if: steps.qt1.outcome == 'failure' && steps.qt2.outcome == 'failure'
+        with:
+          version: '6.11.2'
+          arch: ${{ matrix.arch }}
+          tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
+          extra: '--base https://mirrors.ocf.berkeley.edu/qt'
+      - if: matrix.arch == 'win64_mingw'
+        shell: pwsh
+        run: |
+          $gcc = Get-ChildItem (Split-Path (Split-Path $env:QT_ROOT_DIR)) -Recurse -Filter g++.exe | Select-Object -First 1
+          if (!$gcc) { throw 'Matching MinGW toolchain not found' }
+          $gcc.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Append
+      - run: cmake -S . -B build -G "${{ matrix.generator }}" -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem build -Recurse -Filter QtFileManager.exe | Select-Object -First 1
+          if (!$exe) { throw 'Missing executable' }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $exe.FullName dist/
+          windeployqt --release --compiler-runtime dist/QtFileManager.exe
+          if ($LASTEXITCODE) { throw 'Deployment failed' }
+          ./ci/check-pe.ps1 dist/QtFileManager.exe -CFG:('${{ matrix.arch }}' -eq 'win64_msvc2022_64')
+          if (!(Test-Path dist/platforms/qwindows.dll)) { throw 'Missing platform plugin' }
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: QtFileManager-${{ matrix.arch }}
+          path: dist/
   real-ntfs:
     runs-on: ubuntu-24.04
     steps:
@@ -22,9 +72,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ntfs-3g
       - run: cmake -S . -B build-core -DQFM_BUILD_GUI=OFF && cmake --build build-core --parallel
       - run: truncate -s 64M test.ntfs && mkntfs -F -Q test.ntfs
-      - run: ./build-core/real_image_test test.ntfs
+      - run: |
+          printf "QtFileManager resident test\n" > small.bin
+          ntfscp -f test.ntfs small.bin /qfm-test.bin
+          ./build-core/real_image_test test.ntfs small.bin
       - run: truncate -s 128M test-4k.ntfs && mkntfs -F -Q -c 4096 test-4k.ntfs
-      - run: ./build-core/real_image_test test-4k.ntfs
+      - run: |
+          dd if=/dev/urandom of=large.bin bs=4096 count=32
+          ntfscp -f test-4k.ntfs large.bin /qfm-test.bin
+          ./build-core/real_image_test test-4k.ntfs large.bin
       - run: ctest --test-dir build-core --output-on-failure
       - run: truncate -s 64M test-512.ntfs && mkntfs -F -Q -c 512 test-512.ntfs
       - run: ./build-core/real_image_test test-512.ntfs
