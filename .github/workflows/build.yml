@@ -43,6 +43,9 @@ jobs:
           extra: '--base https://mirrors.ocf.berkeley.edu/qt'
       - if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          QFM_SDK_URL: ${{ matrix.arch == 'win64_mingw' && vars.QFM_MINGW_SDK_URL || vars.QFM_MSVC_SDK_URL }}
+          QFM_SDK_SHA256: ${{ matrix.arch == 'win64_mingw' && vars.QFM_MINGW_SDK_SHA256 || vars.QFM_MSVC_SDK_SHA256 }}
         run: ./ci/install-qt-windows.ps1 -Arch '${{ matrix.arch }}'
       - run: cmake -S . -B build -G "${{ matrix.generator }}" -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
