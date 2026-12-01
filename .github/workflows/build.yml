@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - uses: jurplel/install-qt-action@v4
+        if: runner.os != 'Windows'
         id: qt1
         continue-on-error: true
         with:
@@ -25,7 +26,7 @@ jobs:
           tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
       - uses: jurplel/install-qt-action@v4
         id: qt2
-        if: steps.qt1.outcome == 'failure'
+        if: runner.os != 'Windows' && steps.qt1.outcome == 'failure'
         continue-on-error: true
         with:
           version: '6.11.2'
@@ -34,18 +35,15 @@ jobs:
           aqtversion: '==3.3.0'
           extra: '--base https://download.qt.io'
       - uses: jurplel/install-qt-action@v4
-        if: steps.qt1.outcome == 'failure' && steps.qt2.outcome == 'failure'
+        if: runner.os != 'Windows' && steps.qt1.outcome == 'failure' && steps.qt2.outcome == 'failure'
         with:
           version: '6.11.2'
           arch: ${{ matrix.arch }}
           tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
           extra: '--base https://mirrors.ocf.berkeley.edu/qt'
-      - if: matrix.arch == 'win64_mingw'
+      - if: runner.os == 'Windows'
         shell: pwsh
-        run: |
-          $gcc = Get-ChildItem (Split-Path (Split-Path $env:QT_ROOT_DIR)) -Recurse -Filter g++.exe | Select-Object -First 1
-          if (!$gcc) { throw 'Matching MinGW toolchain not found' }
-          $gcc.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Append
+        run: ./ci/install-qt-windows.ps1 -Arch '${{ matrix.arch }}'
       - run: cmake -S . -B build -G "${{ matrix.generator }}" -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
