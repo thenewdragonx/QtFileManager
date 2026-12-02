@@ -41,9 +41,12 @@ jobs:
           arch: ${{ matrix.arch }}
           tools: ${{ matrix.arch == 'win64_mingw' && 'tools_mingw1310' || '' }}
           extra: '--base https://mirrors.ocf.berkeley.edu/qt'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: matrix.arch == 'win64_msvc2022_64'
       - if: runner.os == 'Windows'
         shell: pwsh
         env:
+          QFM_QT_SOURCE_SHA256: ${{ vars.QFM_QT_SOURCE_SHA256 }}
           QFM_SDK_URL: ${{ matrix.arch == 'win64_mingw' && vars.QFM_MINGW_SDK_URL || vars.QFM_MSVC_SDK_URL }}
           QFM_SDK_SHA256: ${{ matrix.arch == 'win64_mingw' && vars.QFM_MINGW_SDK_SHA256 || vars.QFM_MSVC_SDK_SHA256 }}
         run: ./ci/install-qt-windows.ps1 -Arch '${{ matrix.arch }}'
@@ -60,7 +63,17 @@ jobs:
           windeployqt --release --compiler-runtime dist/QtFileManager.exe
           if ($LASTEXITCODE) { throw 'Deployment failed' }
           ./ci/check-pe.ps1 dist/QtFileManager.exe -CFG:('${{ matrix.arch }}' -eq 'win64_msvc2022_64')
-          if (!(Test-Path dist/platforms/qwindows.dll)) { throw 'Missing platform plugin' }
+          foreach ($dll in @('Qt6Core.dll','Qt6Gui.dll','Qt6Widgets.dll','platforms/qwindows.dll')) {
+            if (!(Test-Path "dist/$dll")) { throw "Missing $dll" }
+          }
+          New-Item -ItemType Directory -Force symbols | Out-Null
+          Get-ChildItem $exe.Directory -File | Where-Object { $_.Name -like '*.pdb' -or $_.Name -like '*.exe.debug' } | Copy-Item -Destination symbols/
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbols-${{ matrix.arch }}
+          path: symbols/
+          if-no-files-found: error
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v4
         with:
