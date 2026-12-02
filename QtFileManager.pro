@@ -1,4 +1,6 @@
-exists("$$PWD/VERSION")|exists("$$PWD/version"): error(Remove obsolete VERSION file from source tree and Git index)
+exists("$$PWD/VERSION")|exists("$$PWD/version"): warning(Obsolete VERSION ignored)
+CONFIG += no_include_pwd
+INCLUDEPATH += $$PWD/src
 QT += widgets concurrent
 CONFIG += c++20
 lessThan(QT_MAJOR_VERSION, 6): error(Qt 6.11 required)

@@ -1,0 +1,285 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/q94-build-normal
+[  4%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 23%] Linking CXX static library libntfs_core.a
+[ 23%] Built target ntfs_core
+[ 33%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 33%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 38%] Linking CXX executable core_test
+[ 42%] Linking CXX executable index_test
+[ 42%] Built target core_test
+[ 47%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 47%] Built target index_test
+[ 52%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 57%] Linking CXX executable record_test
+[ 57%] Built target record_test
+[ 61%] Linking CXX executable volume_test
+[ 66%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 66%] Built target volume_test
+[ 71%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 76%] Linking CXX executable image_test
+[ 76%] Built target image_test
+[ 80%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 85%] Linking CXX executable real_image_test
+[ 85%] Built target real_image_test
+[ 90%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[ 95%] Linking CXX executable version_header_test
+[ 95%] Built target version_header_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/q94-build-normal
+Test project /tmp/q94-build-normal
+    Start 1: index_test
+1/8 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/8 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/8 Test #3: record_test ......................   Passed    0.00 sec
+    Start 4: volume_test
+4/8 Test #4: volume_test ......................   Passed    0.01 sec
+    Start 5: image_test
+5/8 Test #5: image_test .......................   Passed    0.00 sec
+    Start 6: fuzz_test
+6/8 Test #6: fuzz_test ........................   Passed    0.02 sec
+    Start 7: version_header_test
+7/8 Test #7: version_header_test ..............   Passed    0.00 sec
+    Start 8: ci_config_test
+8/8 Test #8: ci_config_test ...................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.04 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/q94-build-address
+[  4%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 23%] Linking CXX static library libntfs_core.a
+[ 23%] Built target ntfs_core
+[ 28%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 33%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 38%] Linking CXX executable core_test
+[ 42%] Linking CXX executable index_test
+[ 42%] Built target index_test
+[ 47%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 47%] Built target core_test
+[ 52%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 57%] Linking CXX executable record_test
+[ 57%] Built target record_test
+[ 61%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 66%] Linking CXX executable volume_test
+[ 66%] Built target volume_test
+[ 71%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 76%] Linking CXX executable image_test
+[ 76%] Built target image_test
+[ 80%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 85%] Linking CXX executable real_image_test
+[ 85%] Built target real_image_test
+[ 90%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[ 95%] Linking CXX executable version_header_test
+[ 95%] Built target version_header_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/q94-build-address
+Test project /tmp/q94-build-address
+    Start 1: index_test
+1/8 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/8 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/8 Test #3: record_test ......................   Passed    0.01 sec
+    Start 4: volume_test
+4/8 Test #4: volume_test ......................   Passed    0.07 sec
+    Start 5: image_test
+5/8 Test #5: image_test .......................   Passed    0.03 sec
+    Start 6: fuzz_test
+6/8 Test #6: fuzz_test ........................   Passed    0.53 sec
+    Start 7: version_header_test
+7/8 Test #7: version_header_test ..............   Passed    0.01 sec
+    Start 8: ci_config_test
+8/8 Test #8: ci_config_test ...................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.67 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/q94-build-undefined
+[  4%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 23%] Linking CXX static library libntfs_core.a
+[ 23%] Built target ntfs_core
+[ 28%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 33%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 38%] Linking CXX executable core_test
+[ 38%] Built target core_test
+[ 42%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 47%] Linking CXX executable index_test
+[ 47%] Built target index_test
+[ 52%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 57%] Linking CXX executable record_test
+[ 57%] Built target record_test
+[ 61%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 66%] Linking CXX executable volume_test
+[ 66%] Built target volume_test
+[ 71%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 76%] Linking CXX executable image_test
+[ 76%] Built target image_test
+[ 80%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 85%] Linking CXX executable real_image_test
+[ 85%] Built target real_image_test
+[ 90%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[ 95%] Linking CXX executable version_header_test
+[ 95%] Built target version_header_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/q94-build-undefined
+Test project /tmp/q94-build-undefined
+    Start 1: index_test
+1/8 Test #1: index_test .......................   Passed    0.00 sec
+    Start 2: core_test
+2/8 Test #2: core_test ........................   Passed    0.00 sec
+    Start 3: record_test
+3/8 Test #3: record_test ......................   Passed    0.00 sec
+    Start 4: volume_test
+4/8 Test #4: volume_test ......................   Passed    0.00 sec
+    Start 5: image_test
+5/8 Test #5: image_test .......................   Passed    0.01 sec
+    Start 6: fuzz_test
+6/8 Test #6: fuzz_test ........................   Passed    0.05 sec
+    Start 7: version_header_test
+7/8 Test #7: version_header_test ..............   Passed    0.00 sec
+    Start 8: ci_config_test
+8/8 Test #8: ci_config_test ...................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.08 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/q94-build-thread
+[  4%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_index.cpp.o
+[  9%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_core.cpp.o
+[ 14%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_record.cpp.o
+[ 19%] Building CXX object CMakeFiles/ntfs_core.dir/src/ntfs_volume.cpp.o
+[ 23%] Linking CXX static library libntfs_core.a
+[ 23%] Built target ntfs_core
+[ 28%] Building CXX object CMakeFiles/index_test.dir/tests/index_test.cpp.o
+[ 33%] Building CXX object CMakeFiles/core_test.dir/tests/core_test.cpp.o
+[ 38%] Linking CXX executable core_test
+[ 38%] Built target core_test
+[ 42%] Building CXX object CMakeFiles/record_test.dir/tests/record_test.cpp.o
+[ 47%] Linking CXX executable index_test
+[ 47%] Built target index_test
+[ 52%] Building CXX object CMakeFiles/volume_test.dir/tests/volume_test.cpp.o
+[ 57%] Linking CXX executable volume_test
+[ 57%] Built target volume_test
+[ 61%] Building CXX object CMakeFiles/image_test.dir/tests/image_test.cpp.o
+[ 66%] Linking CXX executable record_test
+[ 66%] Built target record_test
+[ 71%] Building CXX object CMakeFiles/fuzz_test.dir/tests/fuzz_test.cpp.o
+[ 76%] Linking CXX executable image_test
+[ 76%] Built target image_test
+[ 80%] Building CXX object CMakeFiles/real_image_test.dir/tests/real_image.cpp.o
+[ 85%] Linking CXX executable real_image_test
+[ 85%] Built target real_image_test
+[ 90%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[ 95%] Linking CXX executable version_header_test
+[ 95%] Built target version_header_test
+[100%] Linking CXX executable fuzz_test
+[100%] Built target fuzz_test
+Internal ctest changing into directory: /tmp/q94-build-thread
+Test project /tmp/q94-build-thread
+    Start 1: index_test
+1/8 Test #1: index_test .......................   Passed    0.01 sec
+    Start 2: core_test
+2/8 Test #2: core_test ........................   Passed    0.01 sec
+    Start 3: record_test
+3/8 Test #3: record_test ......................   Passed    0.01 sec
+    Start 4: volume_test
+4/8 Test #4: volume_test ......................   Passed    0.04 sec
+    Start 5: image_test
+5/8 Test #5: image_test .......................   Passed    0.03 sec
+    Start 6: fuzz_test
+6/8 Test #6: fuzz_test ........................   Passed    0.30 sec
+    Start 7: version_header_test
+7/8 Test #7: version_header_test ..............   Passed    0.01 sec
+    Start 8: ci_config_test
+8/8 Test #8: ci_config_test ...................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.43 sec
+CMake Warning at CMakeLists.txt:7 (message):
+  Obsolete VERSION ignored; remove it from Git when possible
+
+
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/q94-build-normal
+[ 71%] Built target ntfs_core
+[100%] Built target version_header_test
+Internal ctest changing into directory: /tmp/q94-build-normal
+Test project /tmp/q94-build-normal
+    Start 7: version_header_test
+1/1 Test #7: version_header_test ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+[ 71%] Built target ntfs_core
+[ 85%] Building CXX object CMakeFiles/version_header_test.dir/tests/version_header_test.cpp.o
+[100%] Linking CXX executable version_header_test
+[100%] Built target version_header_test
+Internal ctest changing into directory: /tmp/q94-build-normal
+Test project /tmp/q94-build-normal
+    Start 7: version_header_test
+1/1 Test #7: version_header_test ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
